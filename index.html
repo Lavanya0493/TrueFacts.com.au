@@ -3,420 +3,257 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>TrueFacts — Ask Anything, Get Real Answers</title>
-  <meta name="description" content="Ask any question and get accurate, AI-powered answers instantly. TrueFacts is your trusted source for facts, explanations and knowledge."/>
-  <meta name="keywords" content="facts, answers, ask questions, AI answers, true facts, knowledge, explanations"/>
+  <title>TrueFacts — Crime &amp; Punishment, Explained</title>
+  <meta name="description" content="A daily brief of real court sentences in Australia and around the world, explained in plain English. What happened, what the court decided, and why."/>
+  <meta name="keywords" content="crime news, sentencing, court cases, manslaughter, murder sentence, Australian courts, justice, true crime"/>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;0,8..60,800;1,8..60,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --navy: #000000;
-      --navy-mid: #111111;
-      --navy-light: #1A1A1A;
-      --blue: #000000;
-      --blue-light: #333333;
-      --gold: #FFFFFF;
-      --white: #FFFFFF;
-      --cream: #FFFFFF;
+      --black: #000000;
       --ink: #111111;
+      --white: #FFFFFF;
       --muted: #666666;
       --soft: #BBBBBB;
-      --border: #DDDDDD;
-      --green: #111111;
+      --line: #DDDDDD;
+      --paper: #F5F5F5;
+      --serif: 'Source Serif 4', Georgia, serif;
+      --sans: 'Inter', system-ui, sans-serif;
     }
-
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
-    body {
-      background: var(--cream);
-      color: var(--ink);
-      font-family: 'Inter', system-ui, sans-serif;
-      min-height: 100vh;
-    }
+    body { background: var(--white); color: var(--ink); font-family: var(--sans); min-height: 100vh; }
+    a { color: inherit; }
 
     /* NAV */
     nav {
-      background: var(--navy);
-      padding: 0 2.5rem;
-      height: 60px;
+      background: var(--black); height: 60px; padding: 0 2.5rem;
       display: flex; align-items: center; justify-content: space-between;
-      border-bottom: 1px solid #333;
-      position: sticky; top: 0; z-index: 100;
+      border-bottom: 1px solid #333; position: sticky; top: 0; z-index: 100;
     }
-    .logo {
-      font-family: 'Source Serif 4', Georgia, serif;
-      font-weight: 900; font-size: 1.4rem;
-      color: var(--white);
-      letter-spacing: -0.01em;
-    }
-    .logo span { color: #999999; font-weight: 600; }
-    .nav-tag {
-      font-family: 'Inter', system-ui, sans-serif;
-      font-size: 0.65rem; color: var(--soft);
-      letter-spacing: 0.1em; text-transform: uppercase;
-    }
+    .logo { font-family: var(--serif); font-weight: 800; font-size: 1.4rem; color: var(--white); text-decoration: none; }
+    .logo span { color: #999; font-weight: 600; }
+    .nav-links { display: flex; gap: 1.75rem; }
+    .nav-links a { color: var(--soft); text-decoration: none; font-size: 0.8rem; font-weight: 500; letter-spacing: 0.04em; }
+    .nav-links a:hover { color: var(--white); }
 
     /* HERO */
-    .hero {
-      background: var(--navy);
-      padding: 4rem 2.5rem 5rem;
-      text-align: center;
-      position: relative; overflow: hidden;
-    }
-    .hero::before {
-      content: '';
-      position: absolute; inset: 0;
-      background-image: radial-gradient(circle, rgba(255,255,255,0.04) 1px, transparent 1px);
-      background-size: 35px 35px;
-      pointer-events: none;
-    }
-    .hero-glow {
-      position: absolute;
-      width: 600px; height: 300px;
-      background: radial-gradient(ellipse, rgba(255,255,255,0.0) 0%, transparent 70%);
-      top: 0; left: 50%; transform: translateX(-50%);
-      pointer-events: none;
-    }
+    .hero { background: var(--black); color: var(--white); padding: 3.5rem 2.5rem 3rem; text-align: center; }
+    .dateline { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--soft); margin-bottom: 1rem; }
+    h1 { font-family: var(--serif); font-weight: 800; font-size: clamp(2.4rem, 5vw, 4.2rem); line-height: 1.05; letter-spacing: -0.02em; margin-bottom: 1rem; }
+    h1 em { font-style: italic; }
+    .hero-sub { font-size: 1.05rem; color: var(--soft); max-width: 560px; margin: 0 auto; line-height: 1.7; }
 
-    .hero-eyebrow {
-      font-family: 'Inter', system-ui, sans-serif;
-      font-size: 0.68rem; font-weight: 500;
-      color: var(--gold); letter-spacing: 0.15em;
-      text-transform: uppercase; margin-bottom: 1.25rem;
-      position: relative; z-index: 1;
+    /* SECTION HEADINGS */
+    .wrap { max-width: 880px; margin: 0 auto; padding: 0 2rem; }
+    .section-title {
+      font-family: var(--serif); font-weight: 700; font-size: 1.5rem;
+      border-bottom: 2px solid var(--black); padding-bottom: 0.6rem; margin: 3rem 0 0.5rem;
+      display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
     }
+    .section-title small { font-family: var(--sans); font-size: 0.72rem; font-weight: 500; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; }
 
-    h1 {
-      font-family: 'Source Serif 4', Georgia, serif;
-      font-weight: 900;
-      font-size: clamp(2.5rem, 5vw, 4.5rem);
-      color: var(--white); line-height: 1.05;
-      letter-spacing: -0.02em; margin-bottom: 1rem;
-      position: relative; z-index: 1;
+    /* STORIES */
+    .story { padding: 1.75rem 0; border-bottom: 1px solid var(--line); }
+    .story-tag { font-size: 0.66rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.5rem; }
+    .story h2 { font-family: var(--serif); font-weight: 700; font-size: 1.45rem; line-height: 1.25; margin-bottom: 0.65rem; }
+    .story p { font-size: 1rem; line-height: 1.75; color: #222; margin-bottom: 0.9rem; }
+    .verdict {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0;
+      border: 1px solid var(--black); margin: 0.25rem 0 0.9rem;
     }
-    h1 em { font-style: italic; color: var(--gold); }
+    .verdict div { padding: 0.7rem 0.9rem; border-right: 1px solid var(--line); }
+    .verdict div:last-child { border-right: none; }
+    .verdict .k { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+    .verdict .v { font-family: var(--serif); font-weight: 700; font-size: 1.05rem; margin-top: 0.15rem; }
+    .why { background: var(--paper); border-left: 3px solid var(--black); padding: 0.8rem 1rem; font-size: 0.92rem; line-height: 1.65; margin-bottom: 0.9rem; }
+    .why strong { font-weight: 700; }
+    .source { font-size: 0.8rem; color: var(--muted); }
+    .source a { color: var(--ink); font-weight: 600; }
 
-    .hero-sub {
-      font-size: 1.05rem; color: var(--soft);
-      max-width: 520px; margin: 0 auto 2.5rem;
-      line-height: 1.7; position: relative; z-index: 1;
-    }
-
-    /* SEARCH BOX */
-    .search-wrap {
-      max-width: 720px; margin: 0 auto;
-      position: relative; z-index: 1;
-    }
-
-    .search-box {
-      display: flex;
-      background: var(--white);
-      border: 2px solid var(--border);
-      border-radius: 8px;
-      overflow: hidden;
-      box-shadow: 0 8px 40px rgba(0,0,0,0.3);
-      transition: border-color 0.2s;
-    }
-    .search-box:focus-within { border-color: #000; }
-
-    .search-input {
-      flex: 1;
-      background: transparent;
-      border: none; outline: none;
-      font-family: 'Inter', system-ui, sans-serif;
-      font-size: 1rem; font-weight: 500;
-      color: var(--ink);
-      padding: 1.1rem 1.5rem;
-    }
+    /* ASK BOX */
+    .ask { background: var(--black); color: var(--white); margin-top: 3.5rem; padding: 3rem 2rem; text-align: center; }
+    .ask h3 { font-family: var(--serif); font-weight: 700; font-size: 1.7rem; margin-bottom: 0.5rem; }
+    .ask p { color: var(--soft); font-size: 0.95rem; margin-bottom: 1.5rem; }
+    .search-box { display: flex; max-width: 680px; margin: 0 auto; background: var(--white); border: 2px solid var(--white); border-radius: 4px; overflow: hidden; }
+    .search-input { flex: 1; min-width: 0; border: none; outline: none; font-family: var(--sans); font-size: 1rem; color: var(--ink); padding: 1rem 1.25rem; background: transparent; }
     .search-input::placeholder { color: var(--muted); }
-
-    .search-btn {
-      background: var(--blue);
-      color: white;
-      font-family: 'Inter', system-ui, sans-serif;
-      font-weight: 700; font-size: 0.9rem;
-      padding: 0 2rem; border: none; cursor: pointer;
-      transition: background 0.2s; white-space: nowrap;
-      display: flex; align-items: center; gap: 0.5rem;
-    }
-    .search-btn:hover { background: var(--blue-light); }
-    .search-box { border-color: #FFFFFF; border-radius: 4px; }
-    .answer-card, .popular-item { border-radius: 4px; }
-    .suggestion-pill, .cat-pill { border-radius: 4px; }
+    .search-btn { flex-shrink: 0; background: var(--black); color: var(--white); font-family: var(--sans); font-weight: 700; font-size: 0.9rem; padding: 0 1.75rem; border: none; cursor: pointer; white-space: nowrap; }
+    .search-btn:hover { background: #333; }
     .search-btn:disabled { background: var(--muted); cursor: not-allowed; }
+    .suggestions { display: flex; gap: 0.5rem; flex-wrap: wrap; justify-content: center; margin-top: 1.1rem; }
+    .suggestion-pill { border: 1px solid #444; color: var(--soft); font-size: 0.78rem; padding: 0.35rem 0.85rem; border-radius: 4px; cursor: pointer; }
+    .suggestion-pill:hover { border-color: var(--white); color: var(--white); }
 
-    .suggestions {
-      display: flex; gap: 0.5rem; flex-wrap: wrap;
-      justify-content: center; margin-top: 1.25rem;
-      position: relative; z-index: 1;
-    }
-    .suggestion-pill {
-      background: rgba(255,255,255,0.08);
-      border: 1px solid rgba(255,255,255,0.12);
-      color: var(--soft);
-      font-size: 0.78rem; font-weight: 500;
-      padding: 0.35rem 0.9rem; border-radius: 100px;
-      cursor: pointer; transition: all 0.2s;
-    }
-    .suggestion-pill:hover {
-      background: rgba(255,255,255,0.15);
-      border-color: rgba(255,255,255,0.6);
-      color: var(--white);
-    }
-
-    /* ANSWER AREA */
-    .answer-section {
-      max-width: 800px; margin: 3rem auto;
-      padding: 0 2rem;
-      display: none;
-    }
+    /* ANSWER */
+    .answer-section { max-width: 800px; margin: 2rem auto 0; padding: 0 2rem; display: none; }
     .answer-section.visible { display: block; }
-
-    .answer-card {
-      background: var(--white);
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      overflow: hidden;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
-    }
-
-    .answer-header {
-      background: var(--navy);
-      padding: 1.25rem 1.75rem;
-      display: flex; justify-content: space-between; align-items: flex-start;
-      gap: 1rem;
-    }
-    .answer-question {
-      font-family: 'Source Serif 4', Georgia, serif;
-      font-weight: 700; font-size: 1.15rem;
-      color: var(--white); line-height: 1.3; flex: 1;
-    }
-    .answer-badge {
-      font-family: 'Inter', system-ui, sans-serif;
-      font-size: 0.6rem; font-weight: 500;
-      color: var(--gold); letter-spacing: 0.1em;
-      text-transform: uppercase;
-      background: transparent;
-      border: 1px solid rgba(255,255,255,0.5);
-      padding: 0.25rem 0.6rem; white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    .answer-body {
-      padding: 2rem 1.75rem;
-    }
-
-    .answer-text {
-      font-size: 1rem; line-height: 1.85;
-      color: var(--ink);
-    }
+    .answer-card { border: 1px solid var(--black); border-radius: 4px; overflow: hidden; }
+    .answer-header { background: var(--black); padding: 1.1rem 1.5rem; }
+    .answer-question { font-family: var(--serif); font-weight: 700; font-size: 1.15rem; color: var(--white); }
+    .answer-body { padding: 1.75rem 1.5rem; }
+    .answer-text { font-size: 1rem; line-height: 1.8; }
     .answer-text p { margin-bottom: 1rem; }
-    .answer-text p:last-child { margin-bottom: 0; }
-    .answer-text strong { color: var(--navy); font-weight: 700; }
-    .answer-text ul, .answer-text ol {
-      margin: 0.75rem 0 1rem 1.5rem;
-    }
+    .answer-text ul { margin: 0.75rem 0 1rem 1.5rem; }
     .answer-text li { margin-bottom: 0.4rem; }
-
-    /* LOADING */
-    .loading-wrap {
-      padding: 2.5rem 1.75rem;
-      text-align: center; display: none;
-    }
-    .loading-wrap.visible { display: block; }
-    .loading-dots {
-      display: flex; justify-content: center; gap: 0.5rem; margin-bottom: 1rem;
-    }
-    .dot {
-      width: 8px; height: 8px; background: var(--blue);
-      border-radius: 50%; animation: bounce 1.2s ease infinite;
-    }
-    .dot:nth-child(2) { animation-delay: 0.2s; }
-    .dot:nth-child(3) { animation-delay: 0.4s; }
+    .loading-wrap { padding: 2.5rem 1.5rem; text-align: center; display: none; }
+    .loading-dots { display: flex; justify-content: center; gap: 0.5rem; margin-bottom: 1rem; }
+    .dot { width: 8px; height: 8px; background: var(--black); border-radius: 50%; animation: bounce 1.2s ease infinite; }
+    .dot:nth-child(2) { animation-delay: 0.2s; } .dot:nth-child(3) { animation-delay: 0.4s; }
     @keyframes bounce { 0%,60%,100%{transform:translateY(0)} 30%{transform:translateY(-12px)} }
-    .loading-text {
-      font-family: 'Inter', system-ui, sans-serif;
-      font-size: 0.75rem; color: var(--muted);
-      letter-spacing: 0.08em;
-    }
+    .loading-text { font-size: 0.75rem; color: var(--muted); letter-spacing: 0.08em; }
+    .answer-footer { padding: 0.9rem 1.5rem; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; }
+    .answer-meta { font-size: 0.68rem; color: var(--muted); }
+    .ask-again-btn { background: var(--black); color: var(--white); font-size: 0.8rem; font-weight: 600; padding: 0.5rem 1.1rem; border: none; border-radius: 4px; cursor: pointer; }
+    .ai-note { font-size: 0.72rem; color: var(--muted); margin-top: 0.75rem; }
 
-    .answer-footer {
-      padding: 1rem 1.75rem;
-      border-top: 1px solid var(--border);
-      background: var(--cream);
-      display: flex; justify-content: space-between; align-items: center;
-      flex-wrap: wrap; gap: 0.75rem;
-    }
-    .answer-meta {
-      font-family: 'Inter', system-ui, sans-serif;
-      font-size: 0.62rem; color: var(--muted);
-      letter-spacing: 0.06em;
-    }
-    .ask-again-btn {
-      background: var(--blue); color: white;
-      font-size: 0.8rem; font-weight: 600;
-      padding: 0.5rem 1.25rem; border: none; cursor: pointer;
-      border-radius: 4px; transition: background 0.2s;
-    }
-    .ask-again-btn:hover { background: var(--blue-light); }
+    /* SIGN UP */
+    .signup { border: 2px solid var(--black); padding: 2rem; margin: 3rem 0; text-align: center; }
+    .signup h3 { font-family: var(--serif); font-weight: 700; font-size: 1.5rem; margin-bottom: 0.4rem; }
+    .signup p { color: var(--muted); font-size: 0.95rem; margin-bottom: 1.25rem; }
+    .signup-soon { display: inline-block; background: var(--black); color: var(--white); font-weight: 700; font-size: 0.85rem; padding: 0.75rem 1.5rem; border-radius: 4px; letter-spacing: 0.04em; }
 
-    /* POPULAR QUESTIONS */
-    .popular {
-      max-width: 800px; margin: 0 auto 4rem;
-      padding: 0 2rem;
-    }
-    .popular-title {
-      font-family: 'Source Serif 4', Georgia, serif;
-      font-weight: 700; font-size: 1.3rem;
-      color: var(--ink); margin-bottom: 1.25rem;
-      padding-bottom: 0.75rem;
-      border-bottom: 2px solid var(--navy);
-    }
-    .popular-grid {
-      display: grid; grid-template-columns: repeat(2, 1fr);
-      gap: 0.75rem;
-    }
-    .popular-item {
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 1rem 1.25rem;
-      cursor: pointer; transition: all 0.2s;
-      display: flex; align-items: flex-start; gap: 0.75rem;
-    }
-    .popular-item:hover {
-      border-color: var(--blue);
-      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
-      transform: translateY(-1px);
-    }
-    .popular-icon { font-size: 1.2rem; flex-shrink: 0; margin-top: 0.1rem; }
-    .popular-q {
-      font-size: 0.88rem; font-weight: 600;
-      color: var(--ink); line-height: 1.4;
-    }
-    .popular-cat {
-      font-family: 'Inter', system-ui, sans-serif;
-      font-size: 0.58rem; color: var(--muted);
-      letter-spacing: 0.08em; text-transform: uppercase;
-      margin-top: 0.25rem;
-    }
-
-    /* CATEGORIES */
-    .categories {
-      background: var(--navy);
-      padding: 4rem 2.5rem;
-      text-align: center;
-    }
-    .cat-title {
-      font-family: 'Source Serif 4', Georgia, serif;
-      font-weight: 700; font-size: 1.5rem;
-      color: var(--white); margin-bottom: 2rem;
-    }
-    .cat-grid {
-      display: flex; flex-wrap: wrap;
-      justify-content: center; gap: 0.75rem;
-      max-width: 700px; margin: 0 auto;
-    }
-    .cat-pill {
-      background: rgba(255,255,255,0.06);
-      border: 1px solid rgba(255,255,255,0.1);
-      color: var(--soft); font-size: 0.85rem; font-weight: 600;
-      padding: 0.6rem 1.25rem; border-radius: 100px;
-      cursor: pointer; transition: all 0.2s;
-    }
-    .cat-pill:hover {
-      background: rgba(255,255,255,0.15);
-      border-color: var(--blue-light);
-      color: var(--white);
-    }
+    /* EXPLAINERS */
+    .explainers { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem; margin-top: 1.25rem; }
+    .explainer { border: 1px solid var(--line); border-radius: 4px; padding: 1rem 1.2rem; cursor: pointer; }
+    .explainer:hover { border-color: var(--black); }
+    .explainer .q { font-weight: 600; font-size: 0.92rem; line-height: 1.4; }
+    .explainer .c { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-top: 0.3rem; }
 
     /* FOOTER */
-    footer {
-      background: #000;
-      padding: 2rem 2.5rem;
-      text-align: center;
-      border-top: 1px solid #333;
-    }
-    .footer-logo {
-      font-family: 'Source Serif 4', Georgia, serif;
-      font-weight: 900; font-size: 1.2rem;
-      color: var(--white); margin-bottom: 0.5rem;
-    }
-    .footer-logo span { color: #999999; font-weight: 600; }
-    .footer-note {
-      font-size: 0.72rem; color: var(--muted);
-      font-family: 'Inter', system-ui, sans-serif;
-      letter-spacing: 0.05em;
-    }
+    footer { background: var(--black); color: var(--soft); padding: 2.25rem 2.5rem; text-align: center; margin-top: 0; border-top: 1px solid #333; }
+    .footer-logo { font-family: var(--serif); font-weight: 800; font-size: 1.2rem; color: var(--white); margin-bottom: 0.75rem; }
+    .footer-logo span { color: #999; font-weight: 600; }
+    .footer-note { font-size: 0.75rem; line-height: 1.7; max-width: 640px; margin: 0 auto; }
 
-    @media(max-width:600px){
-      .popular-grid { grid-template-columns: 1fr; }
-      .search-btn span { display: none; }
-      nav { padding: 0 1rem; }
-      .hero { padding: 3rem 1.25rem 4rem; }
+    @media (max-width: 640px) {
+      nav { padding: 0 1rem; } .nav-links { display: none; }
+      .hero { padding: 2.5rem 1.25rem; } .wrap { padding: 0 1.25rem; }
+      .explainers { grid-template-columns: 1fr; }
+      .verdict div { border-right: none; border-bottom: 1px solid var(--line); }
+      .verdict div:last-child { border-bottom: none; }
     }
-    /* Black & white overrides */
-    .suggestion-pill, .cat-pill { border-radius: 4px; }
-    .popular-icon, .cat-pill { filter: grayscale(1); }
-    .popular { margin-top: 3rem; }
   </style>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1907346548014899" crossorigin="anonymous"></script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1907346548014899" crossorigin="anonymous"></script>
 </head>
 <body>
-
 <nav>
-  <div class="logo">True<span>Facts</span>.com.au</div>
-  <div class="nav-tag">AI-Powered Answers</div>
+  <a class="logo" href="/">True<span>Facts</span>.com.au</a>
+  <div class="nav-links">
+    <a href="#brief">The Brief</a>
+    <a href="#explained">Sentencing Explained</a>
+    <a href="#ask">Ask</a>
+  </div>
 </nav>
 
-<div class="hero">
-  <div class="hero-glow"></div>
-  <div class="hero-eyebrow">Powered by Claude AI · Instant · Accurate</div>
-  <h1>Ask anything.<br>Get <em>real answers.</em></h1>
-  <p class="hero-sub">Type any question — science, history, health, law, culture, or anything else. Get a clear, accurate answer in seconds.</p>
+<header class="hero">
+  <div class="dateline">Crime &amp; Punishment · Updated 9 December 2026</div>
+  <h1>Real cases.<br><em>Real sentences.</em></h1>
+  <p class="hero-sub">What happened, what the court decided, and why. Plain-English summaries of finished court cases, taken from the judges' published reasons.</p>
+</header>
 
-  <div class="search-wrap">
-    <div class="search-box">
-      <input
-        type="text"
-        class="search-input"
-        id="questionInput"
-        placeholder="What would you like to know?"
-        autocomplete="off"
-      />
-      <button class="search-btn" id="askBtn" onclick="askQuestion()">
-        <span>Get Answer</span> →
-      </button>
+<main class="wrap">
+
+  <div class="section-title" id="brief">The Brief <small>Recent sentences</small></div>
+
+  <!-- STORY 1 — CHECK BEFORE PUBLISHING: confirm against [2026] VSC 669 -->
+  <article class="story">
+    <div class="story-tag">Homicide · Supreme Court of Victoria · 15 October 2026</div>
+    <h2>A shotgun fired, a man killed, and a friend who helped hide the body</h2>
+    <p>Robert Mantini pleaded guilty to homicide by firearm after he unintentionally fired a shotgun and killed a man. A second man, Shane Dalton, pleaded guilty to assisting an offender, because he helped move and conceal the body afterwards. Justice Kerri Judd sentenced both men.</p>
+    <div class="verdict">
+      <div><div class="k">Mantini</div><div class="v">13 yrs 6 mths</div></div>
+      <div><div class="k">Non-parole</div><div class="v">9 yrs 2 mths</div></div>
+      <div><div class="k">Dalton</div><div class="v">10 mths + 2-yr CCO</div></div>
     </div>
-    <div class="suggestions">
-      <div class="suggestion-pill" onclick="fillAndAsk('Why is the sky blue?')">Why is the sky blue?</div>
-      <div class="suggestion-pill" onclick="fillAndAsk('How does the human heart work?')">How does the heart work?</div>
-      <div class="suggestion-pill" onclick="fillAndAsk('What caused World War 1?')">What caused WW1?</div>
-      <div class="suggestion-pill" onclick="fillAndAsk('How does AI work?')">How does AI work?</div>
-      <div class="suggestion-pill" onclick="fillAndAsk('What is climate change?')">What is climate change?</div>
+    <div class="why"><strong>Why it matters:</strong> Helping someone cover up a crime is a separate offence, even if you had nothing to do with the death itself. A community correction order (CCO) is a sentence served in the community, with conditions such as supervision or unpaid work.</div>
+    <div class="source">Source: <a href="https://www.austlii.edu.au/cgi-bin/viewdoc/au/cases/vic/VSC/2026/669.html" target="_blank" rel="noopener">DPP v Mantini and Dalton [2026] VSC 669</a></div>
+  </article>
+
+  <!-- STORY 2 — CHECK BEFORE PUBLISHING: confirm against [2026] VSC 648 -->
+  <article class="story">
+    <div class="story-tag">Murder · Supreme Court of Victoria · 7 October 2026</div>
+    <h2>Man jailed for 24 years for murdering his frail uncle at home</h2>
+    <p>Jethro Curtis pleaded guilty to murdering his uncle, who was described as frail and was killed in his own home. Justice Rita Incerti sentenced him to 24 years in prison.</p>
+    <div class="verdict">
+      <div><div class="k">Sentence</div><div class="v">24 years</div></div>
+      <div><div class="k">Non-parole</div><div class="v">17 years</div></div>
+      <div><div class="k">Without guilty plea</div><div class="v">28 yrs (20 non-parole)</div></div>
     </div>
+    <div class="why"><strong>Why it matters:</strong> Victorian judges must say what sentence they would have given without a guilty plea. Here the plea took four years off the total and three years off the non-parole period. Courts discount sentences for guilty pleas because they spare victims' families and witnesses a trial.</div>
+    <div class="source">Source: <a href="https://www.austlii.edu.au/cgi-bin/viewdoc/au/cases/vic/VSC/2026/648.html" target="_blank" rel="noopener">DPP v Curtis [2026] VSC 648</a></div>
+  </article>
+
+  <!-- STORY 3 — CHECK BEFORE PUBLISHING: confirm against [2026] VSC 694 -->
+  <article class="story">
+    <div class="story-tag">Manslaughter · Supreme Court of Victoria · 27 October 2026</div>
+    <h2>Fight that ended in a death: why this was manslaughter, not murder</h2>
+    <p>David Dipacce pleaded guilty to manslaughter after a fight in which he strangled another man with a ligature and used makeshift weapons. Justice James Elliott accepted that the attack was spontaneous and unplanned, and that Dipacce meant to subdue the man to end the fight, not to kill him. The court also found his youth relevant to how blameworthy he was.</p>
+    <div class="verdict">
+      <div><div class="k">Sentence</div><div class="v">7 yrs 6 mths</div></div>
+      <div><div class="k">Non-parole</div><div class="v">5 years</div></div>
+      <div><div class="k">Without guilty plea</div><div class="v">9 yrs (6 yrs 6 mths)</div></div>
+    </div>
+    <div class="why"><strong>Why it matters:</strong> Murder needs an intention to kill or cause really serious injury, or recklessness about it. Manslaughter by an "unlawful and dangerous act" covers a death caused by a dangerous criminal act without that intention. That difference is why the sentences are so different.</div>
+    <div class="source">Source: <a href="https://www.austlii.edu.au/cgi-bin/viewdoc/au/cases/vic/VSC/2026/694.html" target="_blank" rel="noopener">DPP v Dipacce [2026] VSC 694</a></div>
+  </article>
+
+  <!-- STORY 4 — CHECK BEFORE PUBLISHING: confirm against WorkSafe media release 25 June 2026 -->
+  <article class="story">
+    <div class="story-tag">Workplace manslaughter · Supreme Court of Victoria · 25 June 2026</div>
+    <h2>Reservoir bakery fined a record $3.4 million after worker's fatal fall</h2>
+    <p>Risham Nominees Pty Ltd, trading as Centenary Bakehouse, pleaded guilty to workplace manslaughter. In August 2021, a 53-year-old worker removing insulation panels from the bakery's roof space fell about four metres and died of head injuries. The company had no controls in place for falls from height, and although harnesses were available, workers were not required to use them. A scaffold system could reasonably have been used to reduce the risk.</p>
+    <div class="verdict">
+      <div><div class="k">Fine</div><div class="v">$3.4 million</div></div>
+      <div><div class="k">Offender</div><div class="v">The company</div></div>
+      <div><div class="k">Record</div><div class="v">Largest under Vic safety law</div></div>
+    </div>
+    <div class="why"><strong>Why it matters:</strong> Since 2020, Victoria has had a specific crime of workplace manslaughter. Companies can be fined, and individual officers can be jailed, when negligence at work causes a death.</div>
+    <div class="source">Source: <a href="https://www.worksafe.vic.gov.au/news/2026-06/bakery-fined-record-34-million-workplace-manslaughter" target="_blank" rel="noopener">WorkSafe Victoria, 25 June 2026</a></div>
+  </article>
+
+  <!-- SIGN UP — connect to an email or WhatsApp service before launch -->
+  <section class="signup">
+    <h3>Get the brief on your phone</h3>
+    <p>A short daily email with the latest sentences, explained. Free.</p>
+    <span class="signup-soon">Launching soon</span>
+  </section>
+
+  <div class="section-title" id="explained">Sentencing Explained <small>Tap a question</small></div>
+  <div class="explainers">
+    <div class="explainer" onclick="fillAndAsk('What is a non-parole period in Australia?')"><div class="q">What is a non-parole period?</div><div class="c">Sentencing</div></div>
+    <div class="explainer" onclick="fillAndAsk('What is the difference between murder and manslaughter in Victoria?')"><div class="q">Murder or manslaughter: what's the difference?</div><div class="c">Homicide</div></div>
+    <div class="explainer" onclick="fillAndAsk('Why do courts give a discount for a guilty plea in Australia?')"><div class="q">Why does a guilty plea reduce a sentence?</div><div class="c">Sentencing</div></div>
+    <div class="explainer" onclick="fillAndAsk('What is a community correction order in Victoria?')"><div class="q">What is a community correction order?</div><div class="c">Penalties</div></div>
+    <div class="explainer" onclick="fillAndAsk('What is the difference between parole and probation?')"><div class="q">Parole vs probation</div><div class="c">Penalties</div></div>
+    <div class="explainer" onclick="fillAndAsk('What is workplace manslaughter in Victoria?')"><div class="q">What is workplace manslaughter?</div><div class="c">Work safety</div></div>
   </div>
-</div>
 
-<!-- ANSWER -->
+</main>
+
+<section class="ask" id="ask">
+  <h3>Ask about a case or the law</h3>
+  <p>Get a plain-English explanation of a legal term or how sentencing works.</p>
+  <div class="search-box">
+    <input type="text" class="search-input" id="questionInput" placeholder="e.g. What does 'pre-sentence detention' mean?" autocomplete="off"/>
+    <button class="search-btn" id="askBtn" onclick="askQuestion()">Ask →</button>
+  </div>
+  <div class="suggestions">
+    <div class="suggestion-pill" onclick="fillAndAsk('What does pre-sentence detention mean?')">Pre-sentence detention</div>
+    <div class="suggestion-pill" onclick="fillAndAsk('How does a criminal appeal work in Australia?')">How appeals work</div>
+    <div class="suggestion-pill" onclick="fillAndAsk('What is a suppression order?')">Suppression orders</div>
+  </div>
+  <p class="ai-note">Answers are written by AI and may contain mistakes. General information only, not legal advice.</p>
+</section>
+
 <div class="answer-section" id="answerSection">
   <div class="answer-card">
-    <div class="answer-header">
-      <div class="answer-question" id="answerQuestion"></div>
-      <div class="answer-badge">✓ Verified Answer</div>
-    </div>
+    <div class="answer-header"><div class="answer-question" id="answerQuestion"></div></div>
     <div class="loading-wrap" id="loadingWrap">
-      <div class="loading-dots">
-        <div class="dot"></div>
-        <div class="dot"></div>
-        <div class="dot"></div>
-      </div>
+      <div class="loading-dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
       <div class="loading-text">Finding the answer...</div>
     </div>
-    <div class="answer-body" id="answerBody" style="display:none;">
-      <div class="answer-text" id="answerText"></div>
-    </div>
+    <div class="answer-body" id="answerBody" style="display:none;"><div class="answer-text" id="answerText"></div></div>
     <div class="answer-footer" id="answerFooter" style="display:none;">
       <div class="answer-meta" id="answerMeta"></div>
       <button class="ask-again-btn" onclick="focusSearch()">Ask another question</button>
@@ -424,65 +261,9 @@
   </div>
 </div>
 
-<!-- POPULAR -->
-<div class="popular" id="popularSection">
-  <div class="popular-title">Popular Questions</div>
-  <div class="popular-grid">
-    <div class="popular-item" onclick="fillAndAsk('How does the human brain store memories?')">
-      <div class="popular-icon">🧠</div>
-      <div><div class="popular-q">How does the human brain store memories?</div><div class="popular-cat">Science</div></div>
-    </div>
-    <div class="popular-item" onclick="fillAndAsk('What is the difference between a virus and bacteria?')">
-      <div class="popular-icon">🦠</div>
-      <div><div class="popular-q">What is the difference between a virus and bacteria?</div><div class="popular-cat">Health</div></div>
-    </div>
-    <div class="popular-item" onclick="fillAndAsk('How does compound interest work?')">
-      <div class="popular-icon">💰</div>
-      <div><div class="popular-q">How does compound interest work?</div><div class="popular-cat">Finance</div></div>
-    </div>
-    <div class="popular-item" onclick="fillAndAsk('What are the causes of climate change?')">
-      <div class="popular-icon">🌍</div>
-      <div><div class="popular-q">What are the causes of climate change?</div><div class="popular-cat">Environment</div></div>
-    </div>
-    <div class="popular-item" onclick="fillAndAsk('How does the stock market work?')">
-      <div class="popular-icon">📈</div>
-      <div><div class="popular-q">How does the stock market work?</div><div class="popular-cat">Finance</div></div>
-    </div>
-    <div class="popular-item" onclick="fillAndAsk('What is quantum physics in simple terms?')">
-      <div class="popular-icon">⚛️</div>
-      <div><div class="popular-q">What is quantum physics in simple terms?</div><div class="popular-cat">Science</div></div>
-    </div>
-    <div class="popular-item" onclick="fillAndAsk('Why do we dream when we sleep?')">
-      <div class="popular-icon">💤</div>
-      <div><div class="popular-q">Why do we dream when we sleep?</div><div class="popular-cat">Health</div></div>
-    </div>
-    <div class="popular-item" onclick="fillAndAsk('How did the universe begin?')">
-      <div class="popular-icon">🌌</div>
-      <div><div class="popular-q">How did the universe begin?</div><div class="popular-cat">Science</div></div>
-    </div>
-  </div>
-</div>
-
-<!-- CATEGORIES -->
-<div class="categories">
-  <div class="cat-title">Browse by topic</div>
-  <div class="cat-grid">
-    <div class="cat-pill" onclick="fillAndAsk('Tell me an interesting science fact')">🔬 Science</div>
-    <div class="cat-pill" onclick="fillAndAsk('Tell me an interesting history fact')">📜 History</div>
-    <div class="cat-pill" onclick="fillAndAsk('Tell me an interesting health fact')">❤️ Health</div>
-    <div class="cat-pill" onclick="fillAndAsk('Tell me an interesting technology fact')">💻 Technology</div>
-    <div class="cat-pill" onclick="fillAndAsk('Tell me an interesting space fact')">🚀 Space</div>
-    <div class="cat-pill" onclick="fillAndAsk('Tell me an interesting nature fact')">🌿 Nature</div>
-    <div class="cat-pill" onclick="fillAndAsk('Tell me an interesting psychology fact')">🧠 Psychology</div>
-    <div class="cat-pill" onclick="fillAndAsk('Tell me an interesting economics fact')">💹 Economics</div>
-    <div class="cat-pill" onclick="fillAndAsk('Tell me an interesting geography fact')">🗺️ Geography</div>
-    <div class="cat-pill" onclick="fillAndAsk('Tell me an interesting law fact')">⚖️ Law</div>
-  </div>
-</div>
-
 <footer>
   <div class="footer-logo">True<span>Facts</span>.com.au</div>
-  <div class="footer-note">© 2025 TrueFacts · AI-powered answers · truefacts.com.au</div>
+  <p class="footer-note">Case summaries are based on published court decisions and official releases, linked under each story. They are general information, not legal advice. Sentences may be subject to appeal. © 2026 TrueFacts</p>
 </footer>
 
 <script>
@@ -509,7 +290,7 @@
 
   function focusSearch() {
     input.focus();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    document.getElementById('ask').scrollIntoView({ behavior: 'smooth' });
   }
 
   async function askQuestion() {
@@ -579,5 +360,6 @@
     askBtn.disabled = false;
   }
 </script>
+
 </body>
 </html>
