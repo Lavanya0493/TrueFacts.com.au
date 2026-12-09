@@ -7,22 +7,22 @@
   <meta name="description" content="Ask any question and get accurate, AI-powered answers instantly. TrueFacts is your trusted source for facts, explanations and knowledge."/>
   <meta name="keywords" content="facts, answers, ask questions, AI answers, true facts, knowledge, explanations"/>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Source+Sans+3:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;0,8..60,800;1,8..60,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --navy: #0F1E2E;
-      --navy-mid: #162638;
-      --navy-light: #1E3348;
-      --blue: #1A6FD4;
-      --blue-light: #3D8EF0;
-      --gold: #F0A500;
-      --white: #F8FAFC;
-      --cream: #F0F4F8;
-      --ink: #0A1628;
-      --muted: #5A7A9A;
-      --soft: #8AA0B8;
-      --border: #D0DCE8;
-      --green: #10B981;
+      --navy: #000000;
+      --navy-mid: #111111;
+      --navy-light: #1A1A1A;
+      --blue: #000000;
+      --blue-light: #333333;
+      --gold: #FFFFFF;
+      --white: #FFFFFF;
+      --cream: #FFFFFF;
+      --ink: #111111;
+      --muted: #666666;
+      --soft: #BBBBBB;
+      --border: #DDDDDD;
+      --green: #111111;
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -30,7 +30,7 @@
     body {
       background: var(--cream);
       color: var(--ink);
-      font-family: 'Source Sans 3', sans-serif;
+      font-family: 'Inter', system-ui, sans-serif;
       min-height: 100vh;
     }
 
@@ -40,18 +40,18 @@
       padding: 0 2.5rem;
       height: 60px;
       display: flex; align-items: center; justify-content: space-between;
-      border-bottom: 2px solid var(--gold);
+      border-bottom: 1px solid #333;
       position: sticky; top: 0; z-index: 100;
     }
     .logo {
-      font-family: 'Playfair Display', serif;
+      font-family: 'Source Serif 4', Georgia, serif;
       font-weight: 900; font-size: 1.4rem;
       color: var(--white);
       letter-spacing: -0.01em;
     }
-    .logo span { color: var(--gold); }
+    .logo span { color: #999999; font-weight: 600; }
     .nav-tag {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: 'Inter', system-ui, sans-serif;
       font-size: 0.65rem; color: var(--soft);
       letter-spacing: 0.1em; text-transform: uppercase;
     }
@@ -66,20 +66,20 @@
     .hero::before {
       content: '';
       position: absolute; inset: 0;
-      background-image: radial-gradient(circle, rgba(26,111,212,0.08) 1px, transparent 1px);
+      background-image: radial-gradient(circle, rgba(255,255,255,0.04) 1px, transparent 1px);
       background-size: 35px 35px;
       pointer-events: none;
     }
     .hero-glow {
       position: absolute;
       width: 600px; height: 300px;
-      background: radial-gradient(ellipse, rgba(26,111,212,0.15) 0%, transparent 70%);
+      background: radial-gradient(ellipse, rgba(255,255,255,0.0) 0%, transparent 70%);
       top: 0; left: 50%; transform: translateX(-50%);
       pointer-events: none;
     }
 
     .hero-eyebrow {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: 'Inter', system-ui, sans-serif;
       font-size: 0.68rem; font-weight: 500;
       color: var(--gold); letter-spacing: 0.15em;
       text-transform: uppercase; margin-bottom: 1.25rem;
@@ -87,7 +87,7 @@
     }
 
     h1 {
-      font-family: 'Playfair Display', serif;
+      font-family: 'Source Serif 4', Georgia, serif;
       font-weight: 900;
       font-size: clamp(2.5rem, 5vw, 4.5rem);
       color: var(--white); line-height: 1.05;
@@ -117,13 +117,13 @@
       box-shadow: 0 8px 40px rgba(0,0,0,0.3);
       transition: border-color 0.2s;
     }
-    .search-box:focus-within { border-color: var(--blue-light); }
+    .search-box:focus-within { border-color: #000; }
 
     .search-input {
       flex: 1;
       background: transparent;
       border: none; outline: none;
-      font-family: 'Source Sans 3', sans-serif;
+      font-family: 'Inter', system-ui, sans-serif;
       font-size: 1rem; font-weight: 500;
       color: var(--ink);
       padding: 1.1rem 1.5rem;
@@ -133,13 +133,16 @@
     .search-btn {
       background: var(--blue);
       color: white;
-      font-family: 'Source Sans 3', sans-serif;
+      font-family: 'Inter', system-ui, sans-serif;
       font-weight: 700; font-size: 0.9rem;
       padding: 0 2rem; border: none; cursor: pointer;
       transition: background 0.2s; white-space: nowrap;
       display: flex; align-items: center; gap: 0.5rem;
     }
     .search-btn:hover { background: var(--blue-light); }
+    .search-box { border-color: #FFFFFF; border-radius: 4px; }
+    .answer-card, .popular-item { border-radius: 4px; }
+    .suggestion-pill, .cat-pill { border-radius: 4px; }
     .search-btn:disabled { background: var(--muted); cursor: not-allowed; }
 
     .suggestions {
@@ -156,8 +159,8 @@
       cursor: pointer; transition: all 0.2s;
     }
     .suggestion-pill:hover {
-      background: rgba(26,111,212,0.2);
-      border-color: rgba(26,111,212,0.4);
+      background: rgba(255,255,255,0.15);
+      border-color: rgba(255,255,255,0.6);
       color: var(--white);
     }
 
@@ -184,17 +187,17 @@
       gap: 1rem;
     }
     .answer-question {
-      font-family: 'Playfair Display', serif;
+      font-family: 'Source Serif 4', Georgia, serif;
       font-weight: 700; font-size: 1.15rem;
       color: var(--white); line-height: 1.3; flex: 1;
     }
     .answer-badge {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: 'Inter', system-ui, sans-serif;
       font-size: 0.6rem; font-weight: 500;
       color: var(--gold); letter-spacing: 0.1em;
       text-transform: uppercase;
-      background: rgba(240,165,0,0.1);
-      border: 1px solid rgba(240,165,0,0.25);
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.5);
       padding: 0.25rem 0.6rem; white-space: nowrap;
       flex-shrink: 0;
     }
@@ -232,7 +235,7 @@
     .dot:nth-child(3) { animation-delay: 0.4s; }
     @keyframes bounce { 0%,60%,100%{transform:translateY(0)} 30%{transform:translateY(-12px)} }
     .loading-text {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: 'Inter', system-ui, sans-serif;
       font-size: 0.75rem; color: var(--muted);
       letter-spacing: 0.08em;
     }
@@ -245,7 +248,7 @@
       flex-wrap: wrap; gap: 0.75rem;
     }
     .answer-meta {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: 'Inter', system-ui, sans-serif;
       font-size: 0.62rem; color: var(--muted);
       letter-spacing: 0.06em;
     }
@@ -263,7 +266,7 @@
       padding: 0 2rem;
     }
     .popular-title {
-      font-family: 'Playfair Display', serif;
+      font-family: 'Source Serif 4', Georgia, serif;
       font-weight: 700; font-size: 1.3rem;
       color: var(--ink); margin-bottom: 1.25rem;
       padding-bottom: 0.75rem;
@@ -283,7 +286,7 @@
     }
     .popular-item:hover {
       border-color: var(--blue);
-      box-shadow: 0 4px 15px rgba(26,111,212,0.1);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
       transform: translateY(-1px);
     }
     .popular-icon { font-size: 1.2rem; flex-shrink: 0; margin-top: 0.1rem; }
@@ -292,7 +295,7 @@
       color: var(--ink); line-height: 1.4;
     }
     .popular-cat {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: 'Inter', system-ui, sans-serif;
       font-size: 0.58rem; color: var(--muted);
       letter-spacing: 0.08em; text-transform: uppercase;
       margin-top: 0.25rem;
@@ -305,7 +308,7 @@
       text-align: center;
     }
     .cat-title {
-      font-family: 'Playfair Display', serif;
+      font-family: 'Source Serif 4', Georgia, serif;
       font-weight: 700; font-size: 1.5rem;
       color: var(--white); margin-bottom: 2rem;
     }
@@ -322,27 +325,27 @@
       cursor: pointer; transition: all 0.2s;
     }
     .cat-pill:hover {
-      background: rgba(26,111,212,0.25);
+      background: rgba(255,255,255,0.15);
       border-color: var(--blue-light);
       color: var(--white);
     }
 
     /* FOOTER */
     footer {
-      background: var(--ink);
+      background: #000;
       padding: 2rem 2.5rem;
       text-align: center;
-      border-top: 2px solid var(--gold);
+      border-top: 1px solid #333;
     }
     .footer-logo {
-      font-family: 'Playfair Display', serif;
+      font-family: 'Source Serif 4', Georgia, serif;
       font-weight: 900; font-size: 1.2rem;
       color: var(--white); margin-bottom: 0.5rem;
     }
-    .footer-logo span { color: var(--gold); }
+    .footer-logo span { color: #999999; font-weight: 600; }
     .footer-note {
       font-size: 0.72rem; color: var(--muted);
-      font-family: 'JetBrains Mono', monospace;
+      font-family: 'Inter', system-ui, sans-serif;
       letter-spacing: 0.05em;
     }
 
@@ -352,6 +355,10 @@
       nav { padding: 0 1rem; }
       .hero { padding: 3rem 1.25rem 4rem; }
     }
+    /* Black & white overrides */
+    .suggestion-pill, .cat-pill { border-radius: 4px; }
+    .popular-icon, .cat-pill { filter: grayscale(1); }
+    .popular { margin-top: 3rem; }
   </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1907346548014899" crossorigin="anonymous"></script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1907346548014899" crossorigin="anonymous"></script>
